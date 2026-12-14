@@ -22,10 +22,6 @@ The table below covers all committed configuration artifacts. Issue templates, P
 | `scripts/bootstrap.sh` | Creates the Conventional Commits vocabulary labels (commitlint types plus issue-template labels); supports `--apply` to create the repo branch ruleset directly. Labels are also managed org-wide by `clouatre-labs/.github` (`apply-org-settings.sh`, add/update-only); outside the org, bootstrap.sh is the label source of truth | repo |
 | `.commitlintrc.yml` | Conventional Commits ruleset for commitlint | repo |
 | `.github/zizmor.yml` | zizmor suppression config for intentional patterns (e.g. `github.actor` gates); owned by security-reviewers via CODEOWNERS | repo |
-| `.github/aptu.yml` | aptu GitHub App configuration: automatic issue triage on new issues | repo |
-| `.github/workflows/aptu-review.yml` | Automated AI-assisted PR review via the aptu GitHub App | repo |
-| `.github/workflows/aptu-scan-security.yml` | Automated security scan of new issues/PRs via the aptu GitHub App | repo |
-| `.github/workflows/aptu-triage.yml` | Automated issue triage workflow via the aptu GitHub App | repo |
 | `.editorconfig` | Editor formatting conventions (charset, line endings, indentation) | repo |
 | `.markdownlint.jsonc` | markdownlint rule configuration for Markdown linting | repo |
 | `AI_POLICY.md` | Policy on AI-assisted contributions and human accountability | repo |
