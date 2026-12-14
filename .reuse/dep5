@@ -6,3 +6,7 @@ Source: https://github.com/clouatre-labs/template-exp-repo
 Files: *
 Copyright: 2026 clouatre-labs
 License: Apache-2.0
+
+Files: .github/renovate.json
+Copyright: 2026 clouatre-labs
+License: Apache-2.0
