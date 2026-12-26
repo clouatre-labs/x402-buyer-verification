@@ -45,3 +45,7 @@ TypeScript run via Bun; Python only for schema validation (`uv run`). Dependenci
 - Implement features not specified in the assigned issue
 - Modify files outside the scope of the assigned issue
 <!-- Add project-specific constraints here -->
+
+## Issues and pull requests
+
+Before writing an issue or PR body, run `gh repo view --json issueTemplates,pullRequestTemplates` and fill in every heading of the matching template. Templates are inherited from [clouatre-labs/.github](https://github.com/clouatre-labs/.github), so this repo has no copies.
