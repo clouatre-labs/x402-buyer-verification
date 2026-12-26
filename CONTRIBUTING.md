@@ -30,3 +30,7 @@ CI runs the same validator in self-test mode; a PR whose `analysis.json` files f
 - Large binary artifacts do not belong in git; summarize or reference them.
 - Security-relevant files under `.github/` require review from `@clouatre-labs/security-reviewers` (see `CODEOWNERS`).
 - See [AI_POLICY.md](AI_POLICY.md) for the AI-assisted contribution policy.
+
+## Issue and PR templates
+
+GitHub fills in the template when you open an issue or pull request in the browser. From the command line, run `gh repo view --json issueTemplates,pullRequestTemplates` first, because `--body` and `--body-file` apply no template. Templates are inherited from [clouatre-labs/.github](https://github.com/clouatre-labs/.github), so this repo has no copies.

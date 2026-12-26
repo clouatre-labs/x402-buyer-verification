@@ -12,9 +12,8 @@ The table below covers all committed configuration artifacts. Issue templates, P
 | `.github/CODEOWNERS` | Org-standard review routing: `@clouatre-labs/maintainers` on all paths, `@clouatre-labs/security-reviewers` on workflows and `zizmor.yml` | repo |
 | `.github/copilot-instructions.md` | Copilot-specific agent instructions and PR review checklist | repo |
 | `.github/renovate.json` | Automated dependency updates via Renovate | repo |
-| `.github/ISSUE_TEMPLATE/` | Structured issue templates | repo |
+| Issue and PR templates | Inherited from [clouatre-labs/.github](https://github.com/clouatre-labs/.github) | org |
 | `.github/instructions/` | VS Code / Copilot scoped instruction files (applyTo pattern) | repo |
-| `.github/PULL_REQUEST_TEMPLATE.md` | PR template | repo |
 | `.github/workflows/ci.yml` | Commit message linting (commitlint) and experiment schema validation (`validate_schema.py --self-test`) feeding the aggregate `CI Result` check; add language jobs to the aggregate as the repo grows | repo |
 | `.github/workflows/markdown-lint.yml` | Lints all Markdown on pull requests targeting `main` with markdownlint-cli2; runs with narrowed `contents: read` permissions | repo |
 | `.github/workflows/security.yml` | Sequential trufflehog and zizmor steps in a single required `Security Result` job | repo |
@@ -44,8 +43,8 @@ The table below covers all committed configuration artifacts. Issue templates, P
 The artifacts in the map above form a layered context stack for AI coding agents. There are three distinct layers:
 
 - **Ambient context** (`AGENTS.md`, `.github/copilot-instructions.md`, `.github/instructions/`): loaded automatically by agents like goose or GitHub Copilot before any code is generated. Sets project conventions, stack commands, and hard constraints that prevent scope creep and API hallucination.
-- **Structured inputs** (`.github/ISSUE_TEMPLATE/`): issue templates force contributors to supply the problem statement, acceptance criteria, and scope boundaries that agents need to scope work correctly. A fully filled issue is sufficient context for an agent assignment; no additional prompting required.
-- **Output quality gates** (CI workflows, `.github/PULL_REQUEST_TEMPLATE.md`, `.commitlintrc.yml`, `.github/CODEOWNERS`): automated checks that catch errors an agent might introduce (mutable action refs, exposed secrets, bad commit messages, scope drift) before a human reviewer sees the PR.
+- **Structured inputs** (org issue templates): issue templates force contributors to supply the problem statement, acceptance criteria, and scope boundaries that agents need to scope work correctly. A fully filled issue is sufficient context for an agent assignment; no additional prompting required.
+- **Output quality gates** (CI workflows, the org PR template, `.commitlintrc.yml`, `.github/CODEOWNERS`): automated checks that catch errors an agent might introduce (mutable action refs, exposed secrets, bad commit messages, scope drift) before a human reviewer sees the PR.
 
 Together, the three layers implement what is sometimes called context engineering: structuring the information agents consume so outputs are correct and reviewable by default.
 
@@ -149,7 +148,7 @@ These steps replicate all controls to any new engagement repo under `github.com/
 
 1. Copy `.github/CODEOWNERS`, `.github/renovate.json`, `.github/workflows/security.yml`, `.github/workflows/scheduled-security-audit.yml` into the new repo. Add any additional third-party action patterns the new repo uses to the allowlist in step 4.
 
-2. Update CODEOWNERS teams if the derived repo uses different owners. **Critical:** Ensure the teams or accounts have at least `Write` access to the derived repo. GitHub silently ignores code owners that lack write access, which would leave the repo unprotected. Update the absolute contact URLs in `.github/ISSUE_TEMPLATE/config.yml` to point to the derived repo. See `.github/CODEOWNERS` for the full pattern.
+2. Update CODEOWNERS teams if the derived repo uses different owners. **Critical:** Ensure the teams or accounts have at least `Write` access to the derived repo. GitHub silently ignores code owners that lack write access, which would leave the repo unprotected. See `.github/CODEOWNERS` for the full pattern.
 
 3. Set default workflow permissions to read-only. This limits the blast radius of any compromised workflow step.
 
