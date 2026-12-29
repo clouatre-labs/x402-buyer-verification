@@ -16,8 +16,7 @@ TypeScript run via Bun; Python only for schema validation (`uv run`). Dependenci
 ```
 
 ## Labels and Milestones
-- Canonical labels reuse the Conventional Commits type vocabulary: `feat`, `fix`, `docs`, `chore`, `refactor`, `ci`, `testing`, `perf`, plus domain labels (`dependencies`, `security`). Safe-settings syncs the org label set add/update-only, so the GitHub defaults (`bug`, `enhancement`, `documentation`) still exist; prefer the Conventional Commits labels and ignore the defaults (org-wide removal is tracked in clouatre-labs/.github)
-- Meta labels are kept: `good first issue`, `help wanted`, `duplicate`, `invalid`, `question`, `wontfix`
+- Label each issue and PR with its Conventional Commits type (`feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `ci`, `perf`) plus any domain label
 - Milestones are theme-based with a due date; close a milestone when its last issue closes; carry-over work moves to the current quarter milestone (e.g. `Q4 2026`)
 
 ## Development standards

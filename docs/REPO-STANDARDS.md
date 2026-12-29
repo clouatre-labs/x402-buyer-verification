@@ -18,7 +18,7 @@ The table below covers all committed configuration artifacts. Issue templates, P
 | `.github/workflows/markdown-lint.yml` | Lints all Markdown on pull requests targeting `main` with markdownlint-cli2; runs with narrowed `contents: read` permissions | repo |
 | `.github/workflows/security.yml` | Sequential trufflehog and zizmor steps in a single required `Security Result` job | repo |
 | `.github/workflows/scheduled-security-audit.yml` | Weekly scheduled zizmor security audit | repo |
-| `scripts/bootstrap.sh` | Creates the Conventional Commits vocabulary labels (commitlint types plus issue-template labels); supports `--apply` to create the repo branch ruleset directly. Labels are also managed org-wide by `clouatre-labs/.github` (`apply-org-settings.sh`, add/update-only); outside the org, bootstrap.sh is the label source of truth | repo |
+| `scripts/bootstrap.sh` | Prints the repo branch ruleset, or creates it with `--apply`. Labels are managed org-wide by `clouatre-labs/.github` (`apply-org-settings.sh`) | repo |
 | `.commitlintrc.yml` | Conventional Commits ruleset for commitlint | repo |
 | `.github/zizmor.yml` | zizmor suppression config for intentional patterns (e.g. `github.actor` gates); owned by security-reviewers via CODEOWNERS | repo |
 | `.editorconfig` | Editor formatting conventions (charset, line endings, indentation) | repo |
